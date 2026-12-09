@@ -1,0 +1,12 @@
+services:
+  store:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      COOKIE_SECURE: "false" # Local HTTP only; use true behind HTTPS.
+    volumes:
+      - store_data:/app/data
+    restart: unless-stopped
+volumes:
+  store_data:
