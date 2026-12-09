@@ -1,6 +1,7 @@
 import { mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
+import './config.js'
 
 const databasePath = resolve(process.env.DATABASE_PATH || './data/store.sqlite')
 mkdirSync(dirname(databasePath), { recursive: true })
@@ -18,6 +19,14 @@ db.exec(`
     session_id TEXT NOT NULL,
     product_id TEXT NOT NULL,
     PRIMARY KEY (session_id, product_id)
+  );
+  CREATE TABLE IF NOT EXISTS admin_sessions (
+    token_hash TEXT PRIMARY KEY,
+    expires_at INTEGER NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS inventory (
+    product_id TEXT PRIMARY KEY,
+    quantity INTEGER NOT NULL CHECK (quantity >= 0)
   );
   CREATE TABLE IF NOT EXISTS orders (
     id TEXT PRIMARY KEY,
@@ -37,3 +46,4 @@ db.exec(`
 `)
 const columns = db.prepare('PRAGMA table_info(orders)').all() as { name: string }[]
 if (!columns.some((column) => column.name === 'currency')) db.exec("ALTER TABLE orders ADD COLUMN currency TEXT NOT NULL DEFAULT 'USD'")
+if (!columns.some((column) => column.name === 'inventory_reserved')) db.exec('ALTER TABLE orders ADD COLUMN inventory_reserved INTEGER NOT NULL DEFAULT 0')

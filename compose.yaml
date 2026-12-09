@@ -4,7 +4,8 @@ services:
     ports:
       - "4000:4000"
     environment:
-      COOKIE_SECURE: "false" # Local HTTP only; use true behind HTTPS.
+      COOKIE_SECURE: "${COOKIE_SECURE:-false}" # Local HTTP only; set true behind HTTPS.
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
     volumes:
       - store_data:/app/data
     restart: unless-stopped

@@ -3,9 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#10211c" />
+    <meta name="theme-color" content="#172c50" />
     <meta name="description" content="NovaCart — a considered online storefront." />
     <title>NovaCart — Considered commerce</title>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('novacart-theme');
+        const darkTheme = savedTheme === 'dark' || (savedTheme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = darkTheme ? 'dark' : 'light';
+        document.documentElement.style.colorScheme = darkTheme ? 'dark' : 'light';
+      } catch (_) { /* Default styling remains available when storage is blocked. */ }
+    </script>
   </head>
   <body>
     <div id="root"></div>
